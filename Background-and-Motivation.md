@@ -6,7 +6,7 @@ Don't you often wish you could **slap on an minimal user interface onto a projec
 
 What I want is simple:  Bind a few keys, and maybe make some text clickable.  Not too much to ask, is it?
 
-I tried to use McClim a couple of times, but it imposes too much McClimminess.  Honestly, the font rendering is so **horrifyingly ugly** (sorry, McClim team - I asked and begged you to fix font rendering) that I literally cannot look at the screen for more than a couple of minutes without becoming very upset.  The medieval UI does not help either.
+I tried to use McClim a couple of times, but it imposes too much Climminess.  Honestly, I cannot get past the font rendering (call me shallow, but it is so **horrifyingly ugly** that I cannot look at it without becoming upset).  I asked and begged the McClim team to fix font rendering, but apparently it is not a priority.  The medieval UI does not help either.
 
 So, SubText.  As the name implies, underneath **text**, there is some plumbing.  Text is provided by GTK; plumbing is added on to GTK's management of buffers, marks and tags.  Result: text that is connected to Lisp code, in both directions.  Interaction with certain regions of text invoke Lisp methods; and the text displayed can be located in the buffer and modified by Lisp code.
 
