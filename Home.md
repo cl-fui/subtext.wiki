@@ -1,3 +1,3 @@
 # SubText...  
 
-https://github.com/stacksmith/subtext/wiki/Background-and-Motivation
+[Background and Motivation](https://github.com/stacksmith/subtext/wiki/Background-and-Motivation)
