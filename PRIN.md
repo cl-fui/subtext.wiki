@@ -14,3 +14,5 @@ tagid resolves to a string or a gtk-text-tag
 class is a pres-derived class;
 
 init is a list spliced into (make-instance 'class ...) form to create the presentation
+***
+Note: Inside prin, forms are evaluated and results printed.  Except, if the form returns NIL, it is invisible.  The macro (prog0 &body body) is provided for your convenience.
