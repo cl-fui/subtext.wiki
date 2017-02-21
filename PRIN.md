@@ -1,4 +1,9 @@
 # PRIN
+
+***
+PRIN is a convenient printing facility for SubText streams.  During bulk text output it is painful to programmatically tag text runs, and even without tags and presentations, the format statements become bulky.  PRIN form establishes a context within which it is extremely easy to output values, whether constant or computed.  Tagging and presentations require a parenthesized expression.  In addition, arbitrary expressions may be executed without printing, as long as the form returns NIL.
+
+***
 `(prin stream &rest forms)`
 * stream evaluates to a subtext stream;
 * forms are evaluated in context and result is output, except the following two forms are handled specially:
