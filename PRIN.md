@@ -6,7 +6,9 @@ PRIN is a convenient printing facility for SubText streams.  During bulk text ou
 ***
 `(prin stream &rest forms)`
 * stream evaluates to a subtext stream;
-* forms are evaluated in context and result is output, except the following two forms are handled specially:
+* forms are evaluated in context and result is output, except for the following forms:
+`nil` and anything evaluating to nil
+Nil is not printed.  This may be used for conditional output, or for side effects of the expression.  `prog0` macro is provided to facilitate that.
 
 `(tg tagid &rest forms)`
 * tagid resolves to a string or a gtk-text-tag
@@ -25,6 +27,4 @@ PRIN is a convenient printing facility for SubText streams.  During bulk text ou
    ok null "null does not print" )                        ;; (prog0 ... nil) works too.
 ```
 ***
-Note: Inside prin, forms are evaluated and results printed.  Except, if the form returns `NIL`, it is invisible.  The macro `(prog0 &body body)` is provided for your convenience.
-
 Internally, prin subforms are either items to be printed, or a form that generates a list whose car is the promise (such as a tag), and the rest is items to be printed in that context.  Nil is ignored by the printer.  You can extend it by following these premises.
