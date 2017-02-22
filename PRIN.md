@@ -25,7 +25,7 @@ PRIN is a convenient printing facility for SubText streams.  During bulk text ou
    (format nil "~%Hello ~A~&" "world")                    ;; format via string
    (tg tag2 (prog0 (format out "year ~A~&" year)))        ;; any output inside tg is tag2'ed
    (tg "blue" "hello" (tg tag2 " cruel") " world")        ;; nested tags
-   (tag1 "hello" (+ 1 2))))                               ;; generate output
+   (tag1 "hello" (+ 1 2))                                 ;; generate output
    1 2 (tg "blue" "hello") (pr button (:code ...) "what") ;; ad-hoc presentations
    ok null "null does not print" )                        ;; (prog0 ... nil) works too.
 ```
