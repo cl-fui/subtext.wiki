@@ -8,7 +8,7 @@ PRIN is a convenient printing facility for SubText streams.  During bulk text ou
 * stream evaluates to a subtext stream;
 * forms are evaluated in context and result is output, except for the following forms:
 `nil` and anything evaluating to nil
-Nil is not printed.  This may be used for conditional output, or for side effects of the expression.  `prog0` macro is provided to facilitate that.
+* Nil is not printed.  This may be used for conditional output, or for side effects of the expression.  `prog0` macro is provided to facilitate that.
 
 `(tg tagid &rest forms)`
 * tagid resolves to a string or a gtk-text-tag
