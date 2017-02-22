@@ -18,11 +18,11 @@ PRIN is a convenient printing facility for SubText streams.  During bulk text ou
 ***
 ```lisp
  (prin out 
-   "ok," (tg tag1 " Testing, ") 1 #\space 2 3 "!" #\newline          ;; anything princ-able goes
-   (tg "blue "hello" (tg tag2 " cruel") " world")                    ;; nested tags
-   (tag1 "hello" (+ 1 2))))                                          ;; generate output
-   1 2 (tg "blue" "hello") (pr button (:code ...) "whatever")        ;; ad-hoc presentations
-   ok null "null does not print" )                                   ;; (prog0 ... nil) works too.
+   "ok," (tg tag1 " Test, ") 1 #\space 2 3 "!" #\newline  ;; anything princ-able goes
+   (tg "blue "hello" (tg tag2 " cruel") " world")         ;; nested tags
+   (tag1 "hello" (+ 1 2))))                               ;; generate output
+   1 2 (tg "blue" "hello") (pr button (:code ...) "what") ;; ad-hoc presentations
+   ok null "null does not print" )                        ;; (prog0 ... nil) works too.
 ```
 ***
 Note: Inside prin, forms are evaluated and results printed.  Except, if the form returns `NIL`, it is invisible.  The macro `(prog0 &body body)` is provided for your convenience.
