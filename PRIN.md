@@ -18,9 +18,12 @@ PRIN is a convenient printing facility for SubText streams.  During bulk text ou
 * init is a list spliced into (make-instance 'class ...) form to create the presentation
 
 ***
+## Example
 ```lisp
- (prin out 
+ (prin *buffer*                                           ;; buffer now bound to out 
    "ok," (tg tag1 " Test, ") 1 #\space 2 3 "!" #\newline  ;; anything princ-able goes
+   (format nil "~%Hello ~A~&" "world")                    ;; format via string
+   (tg tag2 (format out "yes, it is the year ~A~&" year)) ;; format via stream, tagged
    (tg "blue" "hello" (tg tag2 " cruel") " world")        ;; nested tags
    (tag1 "hello" (+ 1 2))))                               ;; generate output
    1 2 (tg "blue" "hello") (pr button (:code ...) "what") ;; ad-hoc presentations
