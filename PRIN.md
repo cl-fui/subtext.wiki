@@ -1,7 +1,7 @@
 # PRIN
 
 ***
-PRIN is a convenient printing facility for SubText streams.  During bulk text output it is painful to programmatically tag text runs, and even without tags and presentations, the format statements become bulky.  PRIN form establishes a context within which it is extremely easy to output values, whether constant or computed.  Tagging and presentations require a parenthesized expression.  In addition, arbitrary expressions may be executed without printing, as long as the form returns NIL.
+PRIN is a convenient printing facility for SubText streams.  During bulk text output it is painful to programmatically tag text runs, and even without tags and presentations, the format statements become bulky.  PRIN form establishes a context within which it is extremely easy to output values, whether constant or computed using the familiar parenthetical structure.  Tagging and presentations require a parenthesized expression.  In addition, arbitrary expressions may be executed without printing, as long as the form returns NIL.
 
 ***
 `(prin stream &rest forms)`
@@ -15,6 +15,15 @@ PRIN is a convenient printing facility for SubText streams.  During bulk text ou
 * class evaluates to a pres-derived class;
 * init is a list spliced into (make-instance 'class ...) form to create the presentation
 
+***
+```lisp
+ (prin out 
+   "ok," (tg tag1 " Testing, ") 1 #\space 2 3 "!" #\newline          ;; anything princ-able goes
+   (tg "blue "hello" (tg tag2 " cruel") " world")                    ;; nested tags
+   (tag1 "hello" (+ 1 2))))                                          ;; generate output
+   1 2 (tg "blue" "hello") (pr button (:code ...) "whatever")        ;; ad-hoc presentations
+   ok null "null does not print" )                                   ;; (prog0 ... nil) works too.
+```
 ***
 Note: Inside prin, forms are evaluated and results printed.  Except, if the form returns `NIL`, it is invisible.  The macro `(prog0 &body body)` is provided for your convenience.
 
