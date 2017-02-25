@@ -1,13 +1,11 @@
 SubText tries to process keys in an Emacs-inspired fashion.  
 
-Currently, GTK keys are assembled with their modifiers into a single fixnum (see src/eli/) and processed by a state machine search algo as follows:
-* C-g at any point resets the state machine with a quit message;
-* Key is looked up in current map and a decision made based on whether lookup suceeded and state machine active (in the middle of a search).
+Most importantly, keys are bound by presentation classes.  This gives presentations full control over editing, mouse clicks, etc.  
 
-| Lookup | SM Active | Result |
-| ------ |:---------:| ------ |
-| Found  |  ?  | Process key |
-| Not Found | Active | Abort |
-| Not Found | Inactive | Pass |
+Currently, GTK keys are assembled along with their modifiers into a key sequence.  The sequence is then searched in keymaps of all presentations bisected by the cursor, starting with the innermost one out to the most general one, and eventually, the eli last-resort keymap.  The result decides the action to take:
 
-For keys that are found, the binding decides on the next state.  If it is another keymap, the search continues.  If it is a function binding, function is executed.
+| found | execute binding |
+| partial match | wait for next key and search again |
+| no match | if a single key, let GTK handle it.  If at the end of a keyseq, cancel |
+
+The keymap here is a list of (keyseq . action) pairs.  The search is extremely dynamic.
