@@ -1,7 +1,7 @@
 # PRIN
 
 ***
-PRIN is a convenient printing facility for SubText streams.  During bulk text output it is painful to programmatically tag text runs, and even without tags and presentations, the format statements become bulky.  PRIN form establishes a context within which it is extremely easy to output values, whether constant or computed using the familiar parenthetical structure (to tag text insert a `(tg tagid ...) form, etc).  In addition, arbitrary expressions may be executed without printing, as long as the form returns NIL.
+PRIN is a convenient printing facility for SubText streams.  During bulk text output it is painful to programmatically tag text runs.  Even without tags and context, the format statements become bulky.  PRIN form attempts to simplify the task of outputting values, whether constant or computed using the familiar parenthetical structure (to tag text insert a `(tg tagid ...) form, etc).  In addition, arbitrary expressions may be executed without printing, as long as the form returns NIL.
 
 ***
 `(prin stream &rest forms)`
@@ -13,9 +13,9 @@ PRIN is a convenient printing facility for SubText streams.  During bulk text ou
 `(tg tagid &rest forms)`
 * tagid resolves to a string or a gtk-text-tag
 
-`(pr class init &rest forms)`
-* class evaluates to a pres-derived class;
-* init is a list spliced into (make-instance 'class ...) form to create the presentation
+`(context class init &rest forms)`
+* class evaluates to a context class;
+* init is a list spliced into (make-instance 'class ...) form to create the context
 
 ***
 ## Example
@@ -26,7 +26,7 @@ PRIN is a convenient printing facility for SubText streams.  During bulk text ou
    (tg tag2 (prog0 (format out "year ~A~&" year)))        ;; any output inside tg is tag2'ed
    (tg "blue" "hello" (tg tag2 " cruel") " world")        ;; nested tags
    (tag1 "hello" (+ 1 2))                                 ;; generate output
-   1 2 (tg "blue" "hello") (pr button (:code ...) "what") ;; ad-hoc presentations
+   1 2 (tg "blue" "hello") (context button (:code ...) "what") ;; ad-hoc contexts
    ok null "null does not print" )                        ;; (prog0 ... nil) works too.
 ```
 ***
