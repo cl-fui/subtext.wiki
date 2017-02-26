@@ -2,9 +2,11 @@
 
 ## Background and Motivation
 
-Don't you often wish you could **slap on an minimal user interface onto a project**?  The gap between a working piece of Lisp code and something that can stand on its own is enormous!  And it does not help that a Lisp environment is a glovebox inside Emacs talking to a Lisp image across a Swank connection.  Binding a key in Emacs (a whole other nightmare) does nothing for the Lisp project!
+Don't you often wish you could **slap on an minimal user interface onto a project**?  
 
-What I want is simple:  Bind a few keys, and maybe make some text clickable.  Not too much to ask, is it?
+What I want is simple:  Bind a few keys, and maybe make some text clickable. 
+
+The gap between a working piece of Lisp code and something that can stand on its own is enormous.  And it does not help that a Lisp environment is a glovebox inside Emacs talking to a Lisp image across a Swank connection.  Binding a key in Emacs (a whole other nightmare) does nothing for the Lisp project!
 
 I tried to use McClim a couple of times, but it imposes too much Climminess.  Honestly, I cannot get past the font rendering (call me shallow, but it is so **horrifyingly ugly** that I cannot look at it without becoming upset).  I asked and begged the McClim team to fix font rendering, but apparently it is not a priority.  The medieval UI does not help either.
 
